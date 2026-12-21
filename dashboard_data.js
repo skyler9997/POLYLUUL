@@ -10904,6 +10904,86 @@ window.DASHBOARD_DATA = {
         "成交訂單客單": 2184,
         "GA4整體CPC": 8.11
       }
+    },
+    {
+      "week_start": "2026-12-14",
+      "week_end": "2026-12-20",
+      "ga4": {
+        "成交營業額": 251488,
+        "成交訂單數": 122,
+        "成交訂單客單": 2061,
+        "工作階段數": 10148,
+        "page_view": 10148,
+        "view_item": 0,
+        "add_to_cart": 799,
+        "begin_checkout": 244,
+        "purchase": 119,
+        "有瀏覽產品的工作階段%": 0,
+        "有放進購物車的工作階段%": 7.87,
+        "有結帳的工作階段%": 2.4,
+        "發生交易的工作階段%(GA)": 1.17,
+        "真實交易工作階段%": 1.2,
+        "購物車交易人次": 6.71
+      },
+      "meta": {
+        "整體": {
+          "花費": 0,
+          "點擊數": 0,
+          "CTR(連外)": null,
+          "CPC": null,
+          "購物車次數": 0,
+          "購物車成本": null,
+          "轉換次數": 0,
+          "轉換成本": null,
+          "轉換值": 0,
+          "CPM": null,
+          "ROAS": null
+        },
+        "新客": {
+          "花費": null,
+          "點擊數": null,
+          "CTR(連外)": null,
+          "CPC": null,
+          "購物車次數": null,
+          "購物車成本": null,
+          "轉換次數": null,
+          "轉換成本": null,
+          "轉換值": null,
+          "ROAS": null
+        },
+        "再行銷": {
+          "花費": null,
+          "點擊數": null,
+          "CTR(連外)": null,
+          "CPC": null,
+          "購物車次數": null,
+          "購物車成本": null,
+          "轉換次數": null,
+          "轉換成本": null,
+          "轉換值": null,
+          "客單價": null,
+          "ROAS": null
+        }
+      },
+      "google_ads": {
+        "花費": null,
+        "點擊數": null,
+        "CPC": null,
+        "購物車次數": null,
+        "購物車成本": null,
+        "轉換次數": null,
+        "轉換成本": null,
+        "轉換值": null,
+        "ROAS": null
+      },
+      "line_ads": null,
+      "combined": {
+        "總花費": 0,
+        "總ROAS": null,
+        "整體CPA": 0,
+        "成交訂單客單": 2061,
+        "GA4整體CPC": 0
+      }
     }
   ],
   "overseas_months": [
