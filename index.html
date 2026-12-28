@@ -372,6 +372,8 @@ function aggregatePeriod(slice, periodStart, periodEnd){
     const totalSpend=sumBy(slice,w=>w.line_ads?.總花費), cpfSpend=sumBy(slice,w=>w.line_ads?.CPF花費),
           cpfClicks=sumBy(slice,w=>w.line_ads?.CPF點擊數), convSpend=sumBy(slice,w=>w.line_ads?.轉換花費),
           conv=sumBy(slice,w=>w.line_ads?.轉換次數), convVal=sumBy(slice,w=>w.line_ads?.轉換值);
+    const chatSpend=sumBy(slice,w=>w.line_ads?.開始聊天花費), chatClicks=sumBy(slice,w=>w.line_ads?.開始聊天點擊數),
+          couponOrders=sumBy(slice,w=>w.line_ads?.折扣券訂單), couponVal=sumBy(slice,w=>w.line_ads?.折扣券金額);
     line_ads = {};
     lKeys.forEach(k => {
       if (k==='總花費') line_ads[k]=totalSpend;
@@ -383,7 +385,14 @@ function aggregatePeriod(slice, periodStart, periodEnd){
       else if (k==='轉換成本') line_ads[k]= conv?convSpend/conv:null;
       else if (k==='轉換值') line_ads[k]=convVal;
       else if (k==='客單價') line_ads[k]= conv?convVal/conv:null;
-      else if (k==='ROAS') line_ads[k]= totalSpend?convVal/totalSpend:null;
+      else if (k==='ROAS') line_ads[k]= convSpend?convVal/convSpend:null; // 跟試算表一致：轉換值 ÷ 轉換花費
+      // 開始聊天廣告
+      else if (k==='開始聊天花費') line_ads[k]=chatSpend;
+      else if (k==='開始聊天點擊數') line_ads[k]=chatClicks;
+      else if (k==='開始聊天CPC') line_ads[k]= chatClicks?chatSpend/chatClicks:null;
+      else if (k==='折扣券訂單') line_ads[k]=couponOrders;
+      else if (k==='折扣券金額') line_ads[k]=couponVal;
+      else if (k==='開始聊天ROAS') line_ads[k]= chatSpend?(couponVal??0)/chatSpend:null;
       else line_ads[k]= weightedAvg(slice, w=>w.line_ads?.[k], w=>w.line_ads?.總花費);
     });
   }
@@ -770,12 +779,25 @@ function renderComparison(idxA, idxB){
 
   // LINE Ads
   if (a.line_ads){
-    const rows = Object.keys(a.line_ads).map(k => {
+    // 開始聊天廣告的欄位另外放一個區塊，標籤拿掉「開始聊天」前綴比較好讀
+    const CHAT = {'開始聊天花費':'花費','開始聊天點擊數':'點擊數','開始聊天CPC':'CPC','折扣券訂單':'折扣券訂單','折扣券金額':'折扣券金額','開始聊天ROAS':'ROAS'};
+    const rows = Object.keys(a.line_ads).filter(k => !(k in CHAT)).map(k => {
       const isMoney = ['總花費','CPF花費','CPF成本','轉換花費','轉換成本','轉換值','客單價'].includes(k);
       const hl = ['總花費','ROAS','CPF成本','轉換花費'].includes(k);
       return metricRow(k, a.line_ads, b.line_ads, k, isMoney, aIsLater, hl);
     }).join('');
     html += block('LINE 廣告數據', rows, startLabel, endLabel);
+
+    const chatKeys = Object.keys(CHAT).filter(k => k in a.line_ads || (b.line_ads && k in b.line_ads));
+    const hasChat = chatKeys.some(k => a.line_ads[k] != null || b.line_ads?.[k] != null);
+    if (hasChat){
+      const chatRows = chatKeys.map(k => {
+        const isMoney = ['開始聊天花費','折扣券金額'].includes(k);
+        const hl = ['開始聊天花費','開始聊天ROAS'].includes(k);
+        return metricRow(CHAT[k], a.line_ads, b.line_ads, k, isMoney, aIsLater, hl);
+      }).join('');
+      html += block('LINE 開始聊天廣告', chatRows, startLabel, endLabel);
+    }
   }
 
   document.getElementById('tables').innerHTML = html;
