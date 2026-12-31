@@ -789,7 +789,8 @@ function renderComparison(idxA, idxB){
     html += block('LINE 廣告數據', rows, startLabel, endLabel);
 
     const chatKeys = Object.keys(CHAT).filter(k => k in a.line_ads || (b.line_ads && k in b.line_ads));
-    const hasChat = chatKeys.some(k => a.line_ads[k] != null || b.line_ads?.[k] != null);
+    // 有開始聊天花費才顯示這個區塊（月報裡還沒投放的月份，折扣券欄位常是 0，不算有資料）
+    const hasChat = [a, b].some(o => (o?.line_ads?.開始聊天花費 ?? 0) > 0);
     if (hasChat){
       const chatRows = chatKeys.map(k => {
         const isMoney = ['開始聊天花費','折扣券金額'].includes(k);
